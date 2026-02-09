@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alifafa Parcel Service - Track Your Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Tracking Section */
+        .tracking-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .tracking-section h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .track-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+        }
+
+        .track-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Promotional Posts */
+        .promo-section {
+            margin-bottom: 2rem;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .promo-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .promo-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .promo-content {
+            padding: 1.5rem;
+        }
+
+        .promo-content h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Customer Reviews */
+        .reviews-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .reviews-section h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .review-rating {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-text {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Tracking Result */
+        .tracking-result {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .tracking-result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .status-delivered {
+            background: #28a745;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .shipment-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .info-box p {
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .shipment-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .promo-grid,
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">📦</div>
+            <h1>Alifafa Parcel Service</h1>
+            <p>Fast, Reliable, and Secure Delivery Solutions</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Tracking Section -->
+        <section class="tracking-section">
+            <h2>Track Your Parcel</h2>
+            <p style="margin-bottom: 1.5rem; color: #666;">Enter your waybill number to track your delivery</p>
+            <button class="track-btn" onclick="openTrackingModal()">Track Your Package</button>
+        </section>
+
+        <!-- Promotional Posts -->
+        <section class="promo-section">
+            <h2 style="color: #667eea; margin-bottom: 1rem; text-align: center; font-size: 1.8rem;">Special Offers & Services</h2>
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <div class="promo-image">🚀 Express Delivery</div>
+                    <div class="promo-content">
+                        <h3>Same Day Delivery</h3>
+                        <p>Get your parcels delivered within hours. Available in major cities across India.</p>
+                    </div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-image">💰 Best Rates</div>
+                    <div class="promo-content">
+                        <h3>Affordable Pricing</h3>
+                        <p>Competitive rates starting at just ₹50 for local deliveries. No hidden charges.</p>
+                    </div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-image">🛡️ Secure Packaging</div>
+                    <div class="promo-content">
+                        <h3>Safe & Insured</h3>
+                        <p>All parcels are insured up to ₹50,000. Your items are in safe hands.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews -->
+        <section class="reviews-section">
+            <h2>What Our Customers Say</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div>
+                            <div class="review-name">Amit Sharma</div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Excellent service! My package was delivered on time and in perfect condition. Highly recommend!"
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">P</div>
+                        <div>
+                            <div class="review-name">Priya Patel</div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Very reliable tracking system and customer support. Made my business shipping so much easier!"
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">R</div>
+                        <div>
+                            <div class="review-name">Rahul Kumar</div>
+                            <div class="review-rating">⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Good service overall. The delivery was a bit delayed but the customer support kept me informed."
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">S</div>
+                        <div>
+                            <div class="review-name">Sneha Reddy</div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Amazing experience! The online tracking system is so accurate and user-friendly. Will use again!"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section class="contact-section">
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center;">
+                <h2 style="color: #667eea; margin-bottom: 1.5rem; font-size: 1.8rem;">Contact Us</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                    <div class="contact-item">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📧</div>
+                        <h3 style="color: #667eea; margin-bottom: 0.5rem;">Email Support</h3>
+                        <p style="color: #333; font-weight: 600; font-size: 1.1rem;">help@alifafa.com</p>
+                        <p style="color: #666; margin-top: 0.5rem;">24/7 Email Support</p>
+                    </div>
+                    <div class="contact-item">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📞</div>
+                        <h3 style="color: #667eea; margin-bottom: 0.5rem;">Phone Support</h3>
+                        <p style="color: #333; font-weight: 600; font-size: 1.1rem;">3220319982</p>
+                        <p style="color: #666; margin-top: 0.5rem;">Call us between 10 AM to 6 PM</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <p style="color: #333; font-weight: 600;">Need immediate assistance?</p>
+                    <p style="color: #666; margin-top: 0.5rem;">Our customer support team is here to help you with all your delivery needs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partner Section -->
+        <section class="partner-section" style="margin-bottom: 2rem;">
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center;">
+                <h2 style="color: #667eea; margin-bottom: 1.5rem; font-size: 1.8rem;">Our Trusted Partner</h2>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px; text-align: left;">
+                        <h3 style="color: #333; margin-bottom: 1rem;">Co-Partner with DHL</h3>
+                        <p style="color: #666; line-height: 1.6;">
+                            We are proud to be in strategic partnership with DHL, one of the world's leading logistics companies. 
+                            This collaboration enables us to provide enhanced global reach, faster delivery times, and reliable 
+                            international shipping solutions to our valued customers.
+                        </p>
+                        <div style="margin-top: 1rem;">
+                            <span style="display: inline-block; background: #ffcc00; color: #333; padding: 0.3rem 0.8rem; border-radius: 15px; font-weight: 600; font-size: 0.9rem;">
+                                ✓ Global Network
+                            </span>
+                            <span style="display: inline-block; background: #ffcc00; color: #333; padding: 0.3rem 0.8rem; border-radius: 15px; font-weight: 600; font-size: 0.9rem; margin-left: 0.5rem;">
+                                ✓ Express Delivery
+                            </span>
+                            <span style="display: inline-block; background: #ffcc00; color: #333; padding: 0.3rem 0.8rem; border-radius: 15px; font-weight: 600; font-size: 0.9rem; margin-left: 0.5rem;">
+                                ✓ Worldwide Coverage
+                            </span>
+                        </div>
+                    </div>
+                    <div style="flex: 0 0 auto;">
+                        <div style="background: linear-gradient(135deg, #ffcc00 0%, #d4a017 100%); color: #333; padding: 2rem; border-radius: 10px; font-weight: bold; font-size: 2rem; min-width: 150px; box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);">
+                            DHL
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tracking Modal -->
+    <div id="trackingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTrackingModal()">&times;</span>
+            <h3>Track Your Parcel</h3>
+            <form id="trackingForm" onsubmit="trackParcel(event)">
+                <div class="form-group">
+                    <label for="waybillNumber">Please enter your waybill number:</label>
+                    <input type="text" id="waybillNumber" name="waybillNumber" required placeholder="Enter waybill number">
+                </div>
+                <button type="submit" class="submit-btn">Track Now</button>
+            </form>
+            
+            <div id="trackingResult" class="tracking-result">
+                <!-- Tracking results will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openTrackingModal() {
+            document.getElementById('trackingModal').style.display = 'block';
+            document.getElementById('trackingResult').classList.remove('show');
+            document.getElementById('trackingForm').reset();
+        }
+
+        function closeTrackingModal() {
+            document.getElementById('trackingModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('trackingModal');
+            if (event.target == modal) {
+                closeTrackingModal();
+            }
+        }
+
+        // Tracking function
+        function trackParcel(event) {
+            event.preventDefault();
+            
+            const waybillNumber = document.getElementById('waybillNumber').value.trim();
+            const resultDiv = document.getElementById('trackingResult');
+            
+            // Check if the waybill number matches the specific one
+            if (waybillNumber === '72022026540') {
+                resultDiv.innerHTML = `
+                    <h4 style="color: #28a745; margin-bottom: 1rem;">Shipment Details</h4>
+                    <div style="background: #d4edda; color: #155724; padding: 0.8rem; border-radius: 5px; margin-bottom: 1rem; text-align: center; font-weight: 600;">
+                        ✓ DELIVERED
+                    </div>
+                    <div class="shipment-info">
+                        <div class="info-box">
+                            <h4>Sender Information</h4>
+                            <p><strong>Name:</strong> Rajesh Roy</p>
+                            <p><strong>Phone:</strong> 8170871039</p>
+                            <p><strong>Address:</strong> Koakan Bhavan market, Konkan Bhawan, Tatanagar sector 10, CBD Belapur, Thane, Navi Mumbai, Maharashtra 400614</p>
+                            <p><strong>Shipment Date:</strong> 28th January 2026</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Receiver Information</h4>
+                            <p><strong>Name:</strong> Pralay Kumar Sahoo</p>
+                            <p><strong>Phone:</strong> 9818788291</p>
+                            <p><strong>Address:</strong> Sahoo Enterprise, Keutgeriya, Purba Medinipur, West Bengal</p>
+                            <p><strong>Delivery Date:</strong> 07th February 2026</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: white; border-radius: 5px; border-left: 4px solid #28a745;">
+                        <h4 style="color: #28a745; margin-bottom: 0.5rem;">Delivery Status</h4>
+                        <p style="color: #333;">Your parcel has been successfully delivered to the recipient. Thank you for using Alifafa Parcel Service!</p>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #666;">Waybill: ${waybillNumber}</p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div style="background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 5px; border-left: 4px solid #dc3545;">
+                        <h4 style="margin-bottom: 0.5rem;">Tracking Information Not Found</h4>
+                        <p>The waybill number "${waybillNumber}" was not found in our system. Please check the number and try again.</p>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">For assistance, please contact our customer support at 1800-ALIFAAFA</p>
+                    </div>
+                `;
+            }
+            
+            resultDiv.classList.add('show');
+        }
+
+        // Add some animation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.promo-card, .review-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
